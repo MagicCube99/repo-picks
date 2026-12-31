@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://magiccube99.github.io/repo-picks/">
-    <img src="docs/banner-v9.svg" alt="repo-picks · 随手收藏的有趣开源项目" width="100%">
+    <img src="docs/banner-v10.svg" alt="repo-picks · 随手收藏的有趣开源项目" width="100%">
   </a>
 </div>
 
@@ -115,7 +115,7 @@
 ## 🛰️ 网络与代理工具
 
 <details>
-<summary>共 2 个项目（点击展开）</summary>
+<summary>共 4 个项目（点击展开）</summary>
 
 <br>
 
@@ -123,6 +123,8 @@
 | :--- | :--- | :--- |
 | [MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui) `Go` ![Stars](https://img.shields.io/github/stars/MHSanaei/3x-ui?style=flat-square&label=%20) | 多协议多用户的 Xray 代理管理面板。 | 一屏管理 Vmess/Vless 全家桶 |
 | [yonggekkk/argosbx](https://github.com/yonggekkk/argosbx) `Shell` ![Stars](https://img.shields.io/github/stars/yonggekkk/argosbx?style=flat-square&label=%20) | 一键部署 Sing-box/Xray/Argo 的代理脚本。 | 零交互，VPS/Docker 通吃 |
+| [AFK-in-RL/tsubasa](https://github.com/AFK-in-RL/tsubasa) `Go` ![Stars](https://img.shields.io/github/stars/AFK-in-RL/tsubasa?style=flat-square&label=%20) | 面向丢包弱网路径的 UDP 隧道与 VPN。 | 丢包重建，多路径并发抗限速 |
+| [theslugger/yamabiko-slugger](https://github.com/theslugger/yamabiko-slugger) `Rust` ![Stars](https://img.shields.io/github/stars/theslugger/yamabiko-slugger?style=flat-square&label=%20) | tsubasa 的原生跨平台客户端与 Mesh。 | 纯原生，无 Go 运行时与 WebView |
 
 </details>
 
