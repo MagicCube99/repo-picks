@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://magiccube99.github.io/repo-picks/">
-    <img src="docs/banner-v8.svg" alt="repo-picks · 随手收藏的有趣开源项目" width="100%">
+    <img src="docs/banner-v9.svg" alt="repo-picks · 随手收藏的有趣开源项目" width="100%">
   </a>
 </div>
 
@@ -31,7 +31,7 @@
 ## 🤖 智能体与 Agent 技能
 
 <details>
-<summary>共 9 个项目（点击展开）</summary>
+<summary>共 10 个项目（点击展开）</summary>
 
 <br>
 
@@ -46,6 +46,7 @@
 | [handsomestWei/patent-disclosure-skill](https://github.com/handsomestWei/patent-disclosure-skill) `Python` ![Stars](https://img.shields.io/github/stars/handsomestWei/patent-disclosure-skill?style=flat-square&label=%20) | 专利点挖掘与交底书编写技能。 | 从创意到交底书全流程 |
 | [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) `Python` ![Stars](https://img.shields.io/github/stars/oil-oil/oil-ui?style=flat-square&label=%20) | 给 AI 编程智能体用的 UI/UX 设计技能。 | 多方向对比，对着截图迭代 |
 | [simonlin1212/a-stock-data](https://github.com/simonlin1212/a-stock-data) `Python` ![Stars](https://img.shields.io/github/stars/simonlin1212/a-stock-data?style=flat-square&label=%20) | 给 AI 助手用的 A 股全栈数据接口包。 | 87 端点 34 源，几乎免 Key |
+| [johnnyliat/IP-Checkup](https://github.com/johnnyliat/IP-Checkup) `-` ![Stars](https://img.shields.io/github/stars/johnnyliat/IP-Checkup?style=flat-square&label=%20) | 让 AI 查 IP 底细：家宽真假、信誉与同段环境。 | 零配置零密钥，AI 自主研判 |
 
 </details>
 
