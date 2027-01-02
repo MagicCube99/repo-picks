@@ -191,6 +191,110 @@
   footer a { color: var(--dim); text-decoration: none; border-bottom: 1px dotted var(--line); }
   footer a:hover { color: var(--a1); }
   footer .dot { margin: 0 8px; color: var(--line); }
+  /* ===== 动态趋势（data/stars.json） ===== */
+  :root {
+    --lc1: #2563eb; --lc2: #0891b2; --lc3: #7c3aed; --lc4: #059669;
+    --lc5: #d97706; --lc6: #db2777; --lc7: #65a30d; --lc8: #475569;
+  }
+  html[data-theme="dark"] {
+    --lc1: #60a5fa; --lc2: #22d3ee; --lc3: #a78bfa; --lc4: #34d399;
+    --lc5: #fbbf24; --lc6: #f472b6; --lc7: #a3e635; --lc8: #94a3b8;
+  }
+
+  .card-trend { display: flex; align-items: center; gap: 10px; margin: -4px 0 14px; }
+  .spark { flex: 1; min-width: 0; height: 22px; display: block; overflow: visible; }
+  .delta {
+    font-family: var(--mono); font-size: 11.5px; line-height: 1; padding: 4px 8px; border-radius: 999px;
+    white-space: nowrap; border: 1px solid transparent;
+  }
+  .delta.up { color: #047857; background: #ecfdf5; border-color: #a7f3d0; }
+  .delta.down { color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+  html[data-theme="dark"] .delta.up { color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3); }
+  html[data-theme="dark"] .delta.down { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.3); }
+
+  .trends {
+    margin: 0 auto 26px; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); overflow: hidden;
+  }
+  .trends > summary {
+    display: flex; align-items: center; gap: 12px; padding: 13px 18px; cursor: pointer;
+    list-style: none; font-size: 13.5px; color: var(--dim); user-select: none;
+  }
+  .trends > summary::-webkit-details-marker { display: none; }
+  .trends > summary:hover { background: color-mix(in srgb, var(--a1) 6%, transparent); }
+  .trends > summary:focus-visible { outline: 2px solid var(--hover); outline-offset: -2px; }
+  .tr-title { font-weight: 700; color: var(--text); white-space: nowrap; }
+  .tr-brief { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tr-brief b { color: var(--text); font-weight: 600; }
+  .tr-brief b.up { color: #059669; }
+  html[data-theme="dark"] .tr-brief b.up { color: #34d399; }
+  .tr-days { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .tr-caret { color: var(--muted); transition: transform 0.2s ease; }
+  .trends[open] .tr-caret { transform: rotate(180deg); }
+
+  .tr-body { border-top: 1px solid var(--line); padding: 2px 18px 18px; }
+  .tr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 0 2px; }
+  .tr-pending { padding: 16px 0 6px; font-size: 13px; color: var(--dim); line-height: 1.75; }
+  .tr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .tr-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: color-mix(in srgb, var(--bg) 45%, var(--card)); min-width: 0; }
+  .tr-card h3 { margin: 0 0 12px; font-size: 13.5px; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tr-sub { font-weight: 400; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  .tr-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .tr-tools select {
+    appearance: none; -webkit-appearance: none; font: inherit; font-size: 12px; color: var(--text);
+    background: var(--selbg) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%235f6676' stroke-width='1.6' stroke-linecap='round'/></svg>") no-repeat right 9px center;
+    border: 1px solid var(--selborder); border-radius: 999px; padding: 4px 26px 4px 10px; cursor: pointer; max-width: 200px;
+  }
+  html[data-theme="dark"] .tr-tools select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239aa4b6' stroke-width='1.6' stroke-linecap='round'/></svg>");
+  }
+  .tr-tools select:hover { border-color: var(--hover); }
+  .tr-tools select:focus { outline: none; border-color: var(--hover); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  .tr-reset {
+    font: inherit; font-size: 11.5px; color: var(--dim); background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  }
+  .tr-reset:hover { color: var(--text); border-color: var(--hover); }
+  .tr-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .tr-row { display: grid; grid-template-columns: 16px minmax(110px, 1.25fr) 1.4fr auto; align-items: center; gap: 10px; font-size: 12.5px; }
+  .tr-rank { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .tr-repo { font-family: var(--mono); font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tr-bar { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--line) 85%, transparent); overflow: hidden; }
+  .tr-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--a1), var(--a2)); }
+  .tr-val { font-family: var(--mono); font-size: 11.5px; color: var(--text); white-space: nowrap; text-align: right; }
+  .tr-val small { color: var(--muted); }
+  .tr-chart-card { margin-top: 16px; }
+  .tr-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .tr-leg {
+    display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); transition: border-color 0.15s ease, opacity 0.15s ease;
+  }
+  .tr-leg:hover { border-color: var(--hover); }
+  .tr-leg-t {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--text);
+    border: 0; background: transparent; cursor: pointer; padding: 4px 4px 4px 10px;
+  }
+  .tr-leg-t i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+  .tr-leg-x {
+    border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1;
+    padding: 4px 8px 4px 4px; border-radius: 0 999px 999px 0;
+  }
+  .tr-leg-x:hover { color: #b91c1c; }
+  .tr-leg.off { opacity: 0.4; }
+  .tr-leg.off .tr-leg-t { text-decoration: line-through; }
+  #tr-chart { width: 100%; height: auto; display: block; overflow: visible; }
+  .tr-note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); font-family: var(--mono); line-height: 1.7; }
+  .tr-note a { color: var(--catc); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  .tr-note a:hover { color: var(--a1); }
+  @media (max-width: 760px) {
+    .tr-grid { grid-template-columns: 1fr; }
+    .trends > summary { flex-wrap: wrap; }
+    .tr-brief { flex-basis: 100%; order: 5; white-space: normal; }
+    .tr-days { margin-left: auto; }
+    .tr-row { grid-template-columns: 16px minmax(90px, 1fr) 1fr auto; }
+    .tr-tools { margin-left: 0; }
+  }
+
 </style>
 </head>
 <body>
@@ -258,10 +362,59 @@
         <option value="default">默认顺序</option>
         <option value="desc">↓ 从高到低</option>
         <option value="asc">↑ 从低到高</option>
+        <option value="g7" disabled>7 日增长 ↓</option>
+        <option value="g30" disabled>30 日增长 ↓</option>
+        <option value="pct" disabled>增速 % ↓</option>
       </select>
     </div>
     <span class="count" id="count">45 / 45</span>
   </div>
+
+  <details class="trends" id="trends" hidden>
+    <summary>
+      <span class="tr-title" id="tr-title">📈 动态对比</span>
+      <span class="tr-brief" id="tr-brief"></span>
+      <span class="tr-days" id="tr-days"></span>
+      <span class="tr-caret">▾</span>
+    </summary>
+    <div class="tr-body">
+      <div class="tr-head">
+        <div class="seg" id="tr-window">
+          <button type="button" data-w="7" class="active">7 天</button>
+          <button type="button" data-w="30">30 天</button>
+        </div>
+        <div class="seg" id="tr-metric">
+          <button type="button" data-m="abs" class="active">绝对增量</button>
+          <button type="button" data-m="pct">增速 %</button>
+        </div>
+      </div>
+      <p class="tr-pending" id="tr-pending" hidden></p>
+      <div id="tr-main">
+        <div class="tr-grid">
+          <section class="tr-card">
+            <h3><span id="tr-h-top">增长榜</span><span class="tr-sub" id="tr-sub-top"></span></h3>
+            <ol class="tr-rows" id="tr-top"></ol>
+          </section>
+          <section class="tr-card">
+            <h3><span id="tr-h-cat">分类热度</span><span class="tr-sub" id="tr-sub-cat"></span></h3>
+            <ol class="tr-rows" id="tr-cats"></ol>
+          </section>
+        </div>
+        <section class="tr-card tr-chart-card">
+          <h3>
+            <span id="tr-h-chart">趋势对比</span><span class="tr-sub" id="tr-sub-chart"></span>
+            <span class="tr-tools">
+              <select id="tr-add" aria-label="添加对比仓库"></select>
+              <button type="button" class="tr-reset" id="tr-reset">恢复默认</button>
+            </span>
+          </h3>
+          <div class="tr-legend" id="tr-legend"></div>
+          <svg id="tr-chart" viewBox="0 0 1000 250" role="img" aria-label="normalized star growth"></svg>
+        </section>
+      </div>
+      <p class="tr-note"><span id="tr-note-text"></span><span> · </span><a id="tr-full" href="https://star-history.com/" target="_blank" rel="noopener">star-history</a></p>
+    </div>
+  </details>
 
   <main class="grid">
     <a class="card" data-lang="JavaScript" data-cat="agent" href="https://github.com/affaan-m/ECC">
@@ -819,6 +972,10 @@
     });
     if (sort === 'default') {
       cards.forEach(c => { c.style.order = ''; });
+    } else if (sort === 'g7' || sort === 'g30' || sort === 'pct') {
+      [...cards]
+        .sort((a, b) => window.rpTrendSort(b, sort) - window.rpTrendSort(a, sort))
+        .forEach((c, i) => { c.style.order = String(i); });
     } else {
       const dir = sort === 'asc' ? 1 : -1;
       [...cards]
@@ -841,6 +998,409 @@
 
   applyLang(document.documentElement.dataset.lang === 'en' ? 'en' : 'zh');
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+</script>
+<script>
+(() => {
+  /* ===== 动态趋势：读取 data/stars.json 渲染卡片趋势行与「动态对比」面板 ===== */
+  const RAW = 'https://raw.githubusercontent.com/MagicCube99/repo-picks/main/data/stars.json';
+  const LOCAL = 'data/stars.json';
+  const MAX_CHART = 8;
+  const COLORS = ['var(--lc1)', 'var(--lc2)', 'var(--lc3)', 'var(--lc4)', 'var(--lc5)', 'var(--lc6)', 'var(--lc7)', 'var(--lc8)'];
+
+  const TR = {
+    zh: {
+      title: '📈 动态对比',
+      days: n => '已记录 ' + n + ' 天',
+      brief: (total, name, d, w) => '近 ' + w + ' 天全站 <b class="up">+' + total + '</b> ★ · 增长最快 <b>' + name + '</b> +' + d,
+      accum: n => '已开始记录（' + n + ' 天）· 明天起显示趋势',
+      w7: '7 天', w30: '30 天', abs: '绝对增量', pct: '增速 %',
+      top: '增长榜', cat: '分类热度', chart: '趋势对比',
+      subTop: w => '窗口 ' + w + ' 天 · 新增 ★',
+      subCat: w => '窗口 ' + w + ' 天 · 新增 ★',
+      subChart: '起点 = 100 · 点击图例显隐 · × 移除',
+      add: '＋ 添加仓库…', addFull: '已选满 8 个', reset: '恢复默认',
+      pending: (n, start) => '趋势数据从 ' + start + ' 开始每日快照，已记录 ' + n + ' 天。积累 2 天后这里会显示增长榜、分类热度和归一化对比图。',
+      note: start => '每日 UTC 02:23 自动快照 · 数据从 ' + start + ' 起累积',
+      full: '完整历史（star-history）↗',
+      empty: '从「添加仓库」里选几个仓库开始对比',
+      sorts: ['7 日增长 ↓', '30 日增长 ↓', '增速 % ↓']
+    },
+    en: {
+      title: '📈 Trends',
+      days: n => n + ' day' + (n === 1 ? '' : 's') + ' recorded',
+      brief: (total, name, d, w) => 'Last ' + w + ' days: <b class="up">+' + total + '</b> ★ · fastest <b>' + name + '</b> +' + d,
+      accum: n => 'Recording started (' + n + ' day' + (n === 1 ? '' : 's') + ') · trends appear tomorrow',
+      w7: '7 days', w30: '30 days', abs: 'Absolute', pct: 'Growth %',
+      top: 'Top gainers', cat: 'Category heat', chart: 'Normalized trend',
+      subTop: w => 'Last ' + w + ' days · new ★',
+      subCat: w => 'Last ' + w + ' days · new ★',
+      subChart: 'Base = 100 · click legend to toggle · × to remove',
+      add: '＋ Add repo…', addFull: 'Max 8 selected', reset: 'Reset',
+      pending: (n, start) => 'Daily snapshots started ' + start + ' (' + n + ' day' + (n === 1 ? '' : 's') + ' so far). Once 2 days are recorded, top gainers, category heat and the normalized chart will appear here.',
+      note: start => 'Daily snapshot at 02:23 UTC · accumulating since ' + start,
+      full: 'Full history (star-history) ↗',
+      empty: 'Pick repos from “Add repo” to compare them',
+      sorts: ['7-day growth ↓', '30-day growth ↓', 'Growth % ↓']
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const elTrends = $('trends');
+  const cardRepoSet = new Set(cards.map(c => c.dataset.repo));
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const fmtSigned = n => (n >= 0 ? '+' : '-') + fmt(Math.abs(n));
+  const fmtStars = n => {
+    if (n < 1000) return String(n);
+    const k = n / 1000;
+    if (n < 10000) return (Math.round(k * 10) / 10).toFixed(1).replace(/\.0$/, '') + 'k';
+    return Math.round(k) + 'k';
+  };
+  const curLang = () => document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
+
+  let trend = null;
+  const state = { w: 7, m: 'abs', chart: null, hidden: new Set() };
+  const seriesCache = {};
+
+  function seriesOf(repo) {
+    if (seriesCache[repo]) return seriesCache[repo];
+    const i = trend.idx[repo];
+    if (i === undefined) return null;
+    const arr = trend.days.map(([, row]) => (i < row.length && row[i] != null) ? Number(row[i]) : null);
+    seriesCache[repo] = arr;
+    return arr;
+  }
+
+  function growthOf(repo, w) {
+    const arr = seriesOf(repo);
+    if (!arr || arr.length < 2) return null;
+    let last = arr.length - 1;
+    while (last >= 0 && arr[last] == null) last--;
+    if (last < 1) return null;
+    let first = 0;
+    while (first < arr.length && arr[first] == null) first++;
+    if (first > last) return null;
+    const baseIdx = Math.max(first, last - w);
+    const base = arr[baseIdx], lastV = arr[last];
+    if (base == null || lastV == null) return null;
+    return { d: lastV - base, pct: base ? (lastV - base) / base * 100 : 0, span: last - baseIdx, base, last: lastV };
+  }
+
+  function parseData(raw) {
+    if (!raw || !Array.isArray(raw.repos) || !Array.isArray(raw.days) || !raw.days.length) return null;
+    const repos = raw.repos.slice();
+    const idx = {};
+    repos.forEach((r, i) => { idx[r] = i; });
+    const days = raw.days
+      .filter(d => Array.isArray(d) && typeof d[0] === 'string' && Array.isArray(d[1]))
+      .slice()
+      .sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    if (!days.length) return null;
+    return { repos, idx, days, dates: days.map(d => d[0]) };
+  }
+
+  function addTrendRow(card, vals, d7) {
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const W = 120, H = 22, pad = 2;
+    const pts = vals.map((v, i) => {
+      const x = pad + i * (W - 2 * pad) / (vals.length - 1);
+      const y = max === min ? H / 2 : H - pad - (v - min) / (max - min) * (H - 2 * pad);
+      return x.toFixed(1) + ' ' + y.toFixed(1);
+    });
+    const row = document.createElement('div');
+    row.className = 'card-trend';
+    row.innerHTML = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts.join(' L') + '" fill="none" stroke="var(--a1)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="delta ' + (d7 >= 0 ? 'up' : 'down') + '">' + fmtSigned(d7) + ' · 7d</span>';
+    card.querySelector('.hi').after(row);
+  }
+
+  function applyData(raw) {
+    const parsed = parseData(raw);
+    if (!parsed) return false;
+    trend = parsed;
+    const nDays = trend.days.length;
+    const lastRow = trend.days[nDays - 1][1];
+    cards.forEach(c => {
+      const repo = c.dataset.repo;
+      const i = trend.idx[repo];
+      if (i !== undefined && lastRow[i] != null) {
+        c.querySelector('.card-top span:last-child').textContent = '★ ' + fmtStars(Number(lastRow[i]));
+        c.dataset.stars = String(lastRow[i]);
+      }
+      if (nDays >= 2) {
+        const arr = seriesOf(repo);
+        const g7 = growthOf(repo, 7);
+        if (arr && g7) {
+          const first = arr.findIndex(v => v != null);
+          const vals = arr.slice(Math.max(first, arr.length - 30)).filter(v => v != null);
+          if (vals.length >= 2) addTrendRow(c, vals, g7.d);
+        }
+      }
+    });
+    ['g7', 'g30', 'pct'].forEach(v => {
+      const o = sortSel.querySelector('option[value="' + v + '"]');
+      if (o) o.disabled = nDays < 2;
+    });
+    elTrends.hidden = false;
+    render();
+    return true;
+  }
+
+  function leaderboard(w, m) {
+    const rows = [];
+    cards.forEach(c => {
+      const repo = c.dataset.repo;
+      if (!repo || !(repo in trend.idx)) return;
+      const g = growthOf(repo, w);
+      if (!g) return;
+      rows.push({ repo, d: g.d, pct: g.pct });
+    });
+    rows.sort((a, b) => (m === 'pct' ? b.pct - a.pct : b.d - a.d) || (b.d - a.d));
+    return rows;
+  }
+
+  function effectiveChart(rows) {
+    if (Array.isArray(state.chart)) {
+      return state.chart.filter(r => r in trend.idx).slice(0, MAX_CHART);
+    }
+    return rows.slice(0, 5).map(x => x.repo);
+  }
+
+  function drawChart(chartRepos, w, t) {
+    const svg = $('tr-chart');
+    const nDays = trend.days.length;
+    const winStart = Math.max(0, nDays - 1 - w);
+    const nPts = nDays - winStart;
+    const lines = [];
+    chartRepos.forEach((repo, i) => {
+      if (state.hidden.has(repo)) return;
+      const arr = seriesOf(repo);
+      if (!arr) return;
+      const slice = arr.slice(winStart);
+      let base = null;
+      const norm = slice.map(v => {
+        if (v == null) return null;
+        if (base == null) base = v;
+        return base ? v / base * 100 : 100;
+      });
+      if (norm.some(v => v != null)) lines.push({ repo, i, norm });
+    });
+    const W = 1000, H = 250, L = 48, R = 16, Tp = 12, B = 30;
+    if (!lines.length) {
+      svg.innerHTML = '<text x="500" y="125" text-anchor="middle" font-size="13" fill="var(--muted)">' + t.empty + '</text>';
+      return;
+    }
+    const all = lines.flatMap(l => l.norm.filter(v => v != null));
+    const dataMin = Math.min(100, ...all), dataMax = Math.max(100, ...all);
+    const rawRange = Math.max(dataMax - dataMin, 0.3);
+    const nice = x => {
+      const p = Math.pow(10, Math.floor(Math.log10(x)));
+      const n = x / p;
+      const f = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+      return f * p;
+    };
+    const step = nice(rawRange / 4);
+    const mn = Math.floor(dataMin / step) * step;
+    const mx = Math.ceil((dataMax + rawRange * 0.05) / step) * step;
+    const steps = Math.max(1, Math.round((mx - mn) / step));
+    const X = j => L + j * (W - L - R) / (nPts - 1);
+    const Y = v => Tp + (mx - v) / (mx - mn) * (H - Tp - B);
+    let out = '';
+    for (let k = 0; k <= steps; k++) {
+      const v = mn + step * k, y = Y(v);
+      out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+      out += '<text x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" fill="var(--muted)">' + (step >= 1 ? v.toFixed(0) : v.toFixed(1)) + '</text>';
+    }
+    [0, Math.floor((nPts - 1) / 2), nPts - 1].forEach(j => {
+      const anchor = j === 0 ? 'start' : j === nPts - 1 ? 'end' : 'middle';
+      out += '<text x="' + X(j).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-family="Consolas, Menlo, monospace" font-size="11" fill="var(--muted)">' + trend.dates[winStart + j].slice(5) + '</text>';
+    });
+    lines.forEach(l => {
+      const color = COLORS[l.i % COLORS.length];
+      let d = '', started = false, lastX = 0, lastY = 0;
+      l.norm.forEach((v, j) => {
+        if (v == null) { started = false; return; }
+        const x = X(j), y = Y(v);
+        d += (started ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        started = true; lastX = x; lastY = y;
+      });
+      if (!d) return;
+      out += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+      out += '<circle cx="' + lastX.toFixed(1) + '" cy="' + lastY.toFixed(1) + '" r="3.5" fill="' + color + '"/>';
+    });
+    svg.innerHTML = out;
+  }
+
+  function render() {
+    const t = TR[curLang()];
+    const nDays = trend.days.length;
+    const start = trend.dates[0];
+    elTrends.hidden = false;
+    $('tr-title').textContent = t.title;
+    $('tr-days').textContent = t.days(nDays);
+    $('tr-h-top').textContent = t.top;
+    $('tr-h-cat').textContent = t.cat;
+    $('tr-h-chart').textContent = t.chart;
+    $('tr-reset').textContent = t.reset;
+    $('tr-window').querySelectorAll('button').forEach(b => {
+      b.textContent = Number(b.dataset.w) === 7 ? t.w7 : t.w30;
+      b.classList.toggle('active', Number(b.dataset.w) === state.w);
+    });
+    $('tr-metric').querySelectorAll('button').forEach(b => {
+      b.textContent = b.dataset.m === 'abs' ? t.abs : t.pct;
+      b.classList.toggle('active', b.dataset.m === state.m);
+    });
+    ['g7', 'g30', 'pct'].forEach((v, i) => {
+      const o = sortSel.querySelector('option[value="' + v + '"]');
+      if (o) o.textContent = t.sorts[i];
+    });
+    $('tr-note-text').textContent = t.note(start);
+
+    if (nDays < 2) {
+      $('tr-brief').textContent = t.accum(nDays);
+      $('tr-pending').hidden = false;
+      $('tr-pending').textContent = t.pending(nDays, start);
+      $('tr-main').hidden = true;
+      $('tr-full').href = 'https://star-history.com/';
+      $('tr-full').textContent = t.full;
+      return;
+    }
+    $('tr-pending').hidden = true;
+    $('tr-main').hidden = false;
+
+    let total7 = 0, best = null;
+    cards.forEach(c => {
+      const g = growthOf(c.dataset.repo, 7);
+      if (!g) return;
+      total7 += g.d;
+      if (!best || g.d > best.d) best = { repo: c.dataset.repo, d: g.d };
+    });
+    $('tr-brief').innerHTML = best ? t.brief(fmt(total7), best.repo, fmt(best.d), Math.min(7, nDays)) : '';
+    const wEff = Math.min(state.w, nDays);
+    $('tr-sub-top').textContent = t.subTop(wEff);
+    $('tr-sub-cat').textContent = t.subCat(wEff);
+    $('tr-sub-chart').textContent = t.subChart;
+
+    const allRows = leaderboard(state.w, state.m);
+    const rows = allRows.slice(0, 6);
+    const maxV = Math.max(...rows.map(x => state.m === 'pct' ? Math.abs(x.pct) : Math.abs(x.d)), 0.0001);
+    $('tr-top').innerHTML = rows.map((x, i) => {
+      const v = state.m === 'pct' ? x.pct : x.d;
+      const bar = Math.max(2, Math.abs(v) / maxV * 100);
+      const val = state.m === 'pct'
+        ? (x.pct >= 0 ? '+' : '') + x.pct.toFixed(1) + '%'
+        : fmtSigned(x.d) + ' <small>(' + (x.pct >= 0 ? '+' : '') + x.pct.toFixed(1) + '%)</small>';
+      return '<li class="tr-row"><span class="tr-rank">' + (i + 1) + '</span><span class="tr-repo" title="' + x.repo + '">' + x.repo + '</span><span class="tr-bar"><i style="width:' + bar.toFixed(1) + '%"></i></span><span class="tr-val">' + val + '</span></li>';
+    }).join('');
+
+    const catSum = {};
+    cards.forEach(c => {
+      const g = growthOf(c.dataset.repo, state.w);
+      if (!g) return;
+      catSum[c.dataset.cat] = (catSum[c.dataset.cat] || 0) + g.d;
+    });
+    const cats = Object.entries(catSum).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const maxC = Math.max(...cats.map(c => c[1]), 1);
+    $('tr-cats').innerHTML = cats.map(([c, v], i) =>
+      '<li class="tr-row"><span class="tr-rank">' + (i + 1) + '</span><span class="tr-repo">' + (CAT_OPT[curLang()][c] || c) + '</span><span class="tr-bar"><i style="width:' + Math.max(2, v / maxC * 100).toFixed(1) + '%"></i></span><span class="tr-val">' + fmtSigned(v) + '</span></li>'
+    ).join('');
+
+    const chartRepos = effectiveChart(allRows);
+    state.hidden = new Set([...state.hidden].filter(r => chartRepos.includes(r)));
+
+    $('tr-legend').innerHTML = chartRepos.map((r, i) =>
+      '<span class="tr-leg' + (state.hidden.has(r) ? ' off' : '') + '" data-r="' + r + '">' +
+        '<button type="button" class="tr-leg-t"><i style="background:' + COLORS[i % COLORS.length] + '"></i>' + r + '</button>' +
+        '<button type="button" class="tr-leg-x" aria-label="remove">×</button>' +
+      '</span>'
+    ).join('');
+    $('tr-legend').querySelectorAll('.tr-leg').forEach(node => {
+      const r = node.dataset.r;
+      node.querySelector('.tr-leg-t').addEventListener('click', () => {
+        if (state.hidden.has(r)) state.hidden.delete(r);
+        else if (chartRepos.length - state.hidden.size > 1) state.hidden.add(r);
+        render();
+      });
+      node.querySelector('.tr-leg-x').addEventListener('click', () => {
+        if (chartRepos.length <= 1) return;
+        state.chart = chartRepos.filter(x => x !== r);
+        state.hidden.delete(r);
+        render();
+      });
+    });
+
+    const addSel = $('tr-add');
+    const inChart = new Set(chartRepos);
+    const full = chartRepos.length >= MAX_CHART;
+    addSel.setAttribute('aria-label', t.add);
+    if (full) {
+      addSel.innerHTML = '<option value="">' + t.addFull + '</option>';
+    } else {
+      const avail = trend.repos
+        .filter(r => !inChart.has(r) && cardRepoSet.has(r))
+        .sort((a, b) => a.localeCompare(b, 'en'));
+      addSel.innerHTML = '<option value="">' + t.add + '</option>' + avail.map(r => '<option value="' + r + '">' + r + '</option>').join('');
+    }
+    addSel.value = '';
+
+    const visible = chartRepos.filter(r => !state.hidden.has(r));
+    const fullLink = $('tr-full');
+    fullLink.href = visible.length
+      ? 'https://api.star-history.com/svg?repos=' + visible.join(',') + '&type=Date'
+      : 'https://star-history.com/';
+    fullLink.textContent = t.full;
+
+    drawChart(chartRepos, state.w, t);
+  }
+
+  function wire() {
+    $('tr-window').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.w = Number(b.dataset.w) === 30 ? 30 : 7;
+      render();
+    });
+    $('tr-metric').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.m = b.dataset.m === 'pct' ? 'pct' : 'abs';
+      render();
+    });
+    $('tr-reset').addEventListener('click', () => {
+      state.chart = null;
+      state.hidden.clear();
+      render();
+    });
+    $('tr-add').addEventListener('change', e => {
+      const v = e.target.value;
+      if (!v || !trend) return;
+      const cur = effectiveChart(leaderboard(state.w, state.m));
+      if (cur.length >= MAX_CHART || cur.includes(v)) { e.target.value = ''; return; }
+      state.chart = cur.concat(v);
+      state.hidden.delete(v);
+      render();
+    });
+    document.querySelectorAll('#lang-switch button').forEach(b => b.addEventListener('click', () => {
+      if (trend) render();
+    }));
+  }
+
+  window.rpTrendSort = (card, sort) => {
+    if (!trend) return 0;
+    const g = growthOf(card.dataset.repo, sort === 'g7' ? 7 : 30);
+    if (!g) return 0;
+    if (sort === 'pct') return g.pct;
+    return g.d;
+  };
+
+  function load() {
+    fetch(RAW + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .catch(() => fetch(LOCAL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }))
+      .then(raw => { if (!applyData(raw)) throw new Error('no data'); })
+      .catch(() => { elTrends.hidden = true; });
+  }
+
+  wire();
+  load();
+})();
 </script>
 </body>
 </html>
